@@ -12,6 +12,7 @@ import { useRecorder, type RecorderStatus } from './useRecorder';
 import {
 	FIST_HOLD_MS,
 	frameCorners,
+	isFist,
 	isOpenPalm,
 	isPinching,
 	pinchMidpoint,
@@ -586,17 +587,23 @@ export default function HandFilter() {
 		ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
 		// ---- Countdown auto-capture (aktif di SEMUA tema, hanya MODE FOTO) ----
-		// Rentangkan (buka) salah satu tangan -> tahan sebentar -> timer
-		// 5 detik -> foto otomatis. Kepalan BUKAN pemicu lagi (permintaan
-		// user: rentangkan saja). Di mode video diabaikan — jepret foto &
-		// rekam tidak bercampur.
+		// Rentangkan salah satu tangan -> tahan sebentar -> timer 5 detik
+		// -> foto otomatis. Dua jalur deteksi (perilaku commit awal yang
+		// terbukti jalan + jalur baru): telapak menghadap kamera membuat
+		// semua jari foreshorten di proyeksi 2D → terbaca "kepalan" oleh
+		// isFist — di commit awal rentangan jari memicu foto lewat jalur
+		// INI. isOpenPalm menambah deteksi telapak terbuka di orientasi
+		// lain. Di mode video diabaikan — jepret foto & rekam tidak
+		// bercampur.
 		let countdownSeconds: number | null = null;
 		let captureNow = false;
 		{
 			const now = performance.now();
 			const triggerNow =
 				mediaMode === 'photo' &&
-				handsRef.current.some((h) => isOpenPalm(h.landmarks));
+				handsRef.current.some(
+					(h) => isFist(h.landmarks) || isOpenPalm(h.landmarks),
+				);
 			const inCooldown = now < cooldownUntilRef.current;
 
 			// Gesture pemicu harus ditahan sebentar (FIST_HOLD_MS) sebelum
