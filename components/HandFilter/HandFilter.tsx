@@ -13,6 +13,7 @@ import {
 	FIST_HOLD_MS,
 	frameCorners,
 	isFist,
+	isOpenPalm,
 	isPinching,
 	pinchMidpoint,
 	toPixels,
@@ -40,10 +41,17 @@ import type {
 	Point,
 } from './types';
 
-/** Durasi countdown auto-capture setelah kepalan terdeteksi (ms). */
+/** Durasi countdown auto-capture setelah gesture pemicu terdeteksi (ms). */
 const COUNTDOWN_MS = 5000;
-/** Jeda setelah foto diambil sebelum kepalan bisa memicu countdown lagi (ms). */
+/** Jeda setelah foto diambil sebelum gesture bisa memicu countdown lagi (ms). */
 const COOLDOWN_MS = 2500;
+/**
+ * Masa tenggang tangan "hilang" (ms): deteksi MediaPipe bisa bolong
+ * sesaat (tangan di tepi frame, pencahayaan) — hasil terakhir
+ * dipertahankan sampai lewat masa ini supaya status & hold gesture
+ * tidak berkedip.
+ */
+const HAND_LOST_GRACE_MS = 300;
 /** Jeda antar jepretan strip 3× (ms) — ala photo booth, sempat ganti pose. */
 const BURST_INTERVAL_MS = 5000;
 /** Jumlah jepretan per strip pada mode 3×. */
@@ -108,7 +116,7 @@ const STATUS: Record<Phase, { label: string; tone: Tone }> = {
 		tone: 'warn',
 	},
 	'active-tracking': {
-		label: 'Melacak tangan — cubit jempol & telunjuk untuk percikan partikel.',
+		label: 'Melacak tangan — kepalkan/rentangkan 5 jari untuk foto, cubit jempol & telunjuk untuk percikan.',
 		tone: 'good',
 	},
 };
@@ -182,11 +190,14 @@ export default function HandFilter() {
 	const particlesRef = useRef<Particle[]>([]);
 	const lastVideoTimeRef = useRef(-1);
 	const detectedRef = useRef(false);
+	// Waktu terakhir tangan terdeteksi (ms) — dasar masa tenggang histeresis.
+	const lastHandAtRef = useRef(0);
 	// Countdown auto-capture (fitur tema "Bingkai", port dari index.html).
 	const countdownStartRef = useRef<number | null>(null);
 	const cooldownUntilRef = useRef(0);
-	// Anti-pemicu palsu: kepalan harus ditahan sebelum countdown mulai.
-	const fistSinceRef = useRef<number | null>(null);
+	// Anti-pemicu palsu: gesture pemicu (kepalan / telapak terbuka) harus
+	// ditahan sebelum countdown mulai.
+	const gestureSinceRef = useRef<number | null>(null);
 	// Burst mode 3× digerakkan dari loop render (bukan setTimeout) supaya
 	// tiap jepretan diambil SETELAH frame selesai digambar (anti canvas kosong).
 	const burstActiveRef = useRef(false);
@@ -506,16 +517,29 @@ export default function HandFilter() {
 		const landmarker = landmarkerRef.current;
 		if (landmarker && video.currentTime !== lastVideoTimeRef.current) {
 			lastVideoTimeRef.current = video.currentTime;
+			const nowDetect = performance.now();
 			try {
-				const result = landmarker.detectForVideo(video, performance.now());
-				handsRef.current = (result.landmarks ?? []).map((landmarks, i) => {
-					const label = result.handednesses?.[i]?.[0]?.categoryName;
-					return {
-						landmarks,
-						handedness:
-							label === 'Left' || label === 'Right' ? label : 'Unknown',
-					} satisfies HandFrame;
-				});
+				const result = landmarker.detectForVideo(video, nowDetect);
+				const nextHands: HandFrame[] = (result.landmarks ?? []).map(
+					(landmarks, i) => {
+						const label = result.handednesses?.[i]?.[0]?.categoryName;
+						return {
+							landmarks,
+							handedness:
+								label === 'Left' || label === 'Right' ? label : 'Unknown',
+						} satisfies HandFrame;
+					},
+				);
+				// Histeresis: deteksi bisa bolong sesaat (tangan di tepi frame /
+				// pencahayaan). Frame kosong dalam masa tenggang → pertahankan
+				// hasil terakhir; status "Melacak/Kamera aktif" tidak berkedip
+				// dan hold gesture pemicu tidak ter-reset tiap frame.
+				if (nextHands.length > 0) {
+					handsRef.current = nextHands;
+					lastHandAtRef.current = nowDetect;
+				} else if (nowDetect - lastHandAtRef.current > HAND_LOST_GRACE_MS) {
+					handsRef.current = nextHands; // benar-benar hilang
+				}
 			} catch {
 				// Deteksi bisa sesekali gagal pada frame tertentu; pertahankan hasil terakhir.
 			}
@@ -559,28 +583,32 @@ export default function HandFilter() {
 		ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
 		// ---- Countdown auto-capture (aktif di SEMUA tema, hanya MODE FOTO) ----
-		// Kepalkan salah satu tangan -> timer 5 detik -> foto otomatis.
-		// Di mode video kepalan diabaikan — jepret foto & rekam tidak bercampur.
+		// Kepal ATAU rentangkan (5 jari) salah satu tangan -> tahan sebentar
+		// -> timer 5 detik -> foto otomatis. Di mode video diabaikan —
+		// jepret foto & rekam tidak bercampur.
 		let countdownSeconds: number | null = null;
 		let captureNow = false;
 		{
 			const now = performance.now();
-			const fistNow =
-				mediaMode === 'photo' && handsRef.current.some((h) => isFist(h.landmarks));
+			const triggerNow =
+				mediaMode === 'photo' &&
+				handsRef.current.some(
+					(h) => isFist(h.landmarks) || isOpenPalm(h.landmarks),
+				);
 			const inCooldown = now < cooldownUntilRef.current;
 
-			// Kepalan harus ditahan sebentar (FIST_HOLD_MS) sebelum countdown
-			// dimulai — meredam pemicu palsu dari noise deteksi sesaat.
-			if (fistNow) {
-				fistSinceRef.current ??= now;
+			// Gesture pemicu harus ditahan sebentar (FIST_HOLD_MS) sebelum
+			// countdown dimulai — meredam pemicu palsu dari noise deteksi sesaat.
+			if (triggerNow) {
+				gestureSinceRef.current ??= now;
 			} else {
-				fistSinceRef.current = null;
+				gestureSinceRef.current = null;
 			}
-			const fistHeld =
-				fistSinceRef.current !== null &&
-				now - fistSinceRef.current >= FIST_HOLD_MS;
+			const triggerHeld =
+				gestureSinceRef.current !== null &&
+				now - gestureSinceRef.current >= FIST_HOLD_MS;
 
-			if (fistHeld && countdownStartRef.current === null && !inCooldown) {
+			if (triggerHeld && countdownStartRef.current === null && !inCooldown) {
 				countdownStartRef.current = now;
 			}
 
@@ -607,7 +635,7 @@ export default function HandFilter() {
 			setStatusNote((prev) => {
 				let next: string | null;
 				if (countdownSeconds !== null) {
-					next = `Kepalan terdeteksi — foto dalam ${COUNTDOWN_MS / 1000} detik…`;
+					next = `Tangan terdeteksi — foto dalam ${COUNTDOWN_MS / 1000} detik…`;
 				} else if (burstActiveRef.current) {
 					return prev; // sedang di tengah burst — blok burst yang mengatur
 				} else if (mediaMode === 'video') {
@@ -616,10 +644,11 @@ export default function HandFilter() {
 				} else if (overlay.id !== 'frame') {
 					next =
 						handsRef.current.length > 0 ?
-							'Kepalkan salah satu tangan untuk mulai foto.'
+							'Kepalkan atau rentangkan 5 jari salah satu tangan untuk mulai foto.'
 						:	null;
 				} else if (handsRef.current.length === 2) {
-					next = 'Bingkai aktif — kepalkan salah satu tangan untuk mulai foto.';
+					next =
+						'Bingkai aktif — kepalkan atau rentangkan 5 jari salah satu tangan untuk mulai foto.';
 				} else if (handsRef.current.length === 1) {
 					next = 'Satu tangan terdeteksi — rentangkan tangan kedua juga.';
 				} else {
@@ -764,7 +793,7 @@ export default function HandFilter() {
 			detectedRef.current = false;
 			countdownStartRef.current = null;
 			cooldownUntilRef.current = 0;
-			fistSinceRef.current = null;
+			gestureSinceRef.current = null;
 			burstActiveRef.current = false;
 			burstTakenRef.current = 0;
 			burstFramesRef.current = [];

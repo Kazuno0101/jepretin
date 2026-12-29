@@ -72,7 +72,7 @@ export function isFingerCurled(
 	return distance(tip, wrist) < distance(pip, wrist) * 0.9;
 }
 
-/** Lama kepalan harus ditahan sebelum countdown dimulai (anti-pemicu palsu). */
+/** Lama gesture pemicu (kepalan / telapak terbuka) harus ditahan sebelum countdown dimulai (anti-pemicu palsu). */
 export const FIST_HOLD_MS = 600;
 
 /**
@@ -88,6 +88,20 @@ export function isFist(landmarks: Landmark[]): boolean {
 		isFingerCurled(landmarks, pair[0], pair[1]);
 	const curledCount = CURL_FINGER_PAIRS.filter(isCurled).length;
 	return curledCount >= 3 && isCurled(CURL_FINGER_PAIRS[0]);
+}
+
+/**
+ * true jika keempat jari TERENTANG (telapak terbuka / "5 jari") —
+ * pemicu countdown alternatif selain kepalan. Pose "bingkai" (jempol +
+ * telunjuk terbuka, tiga jari lain terlipat) tidak lolos karena hanya
+ * telunjuk yang terentang; kepalan juga tidak (semua terlipat).
+ */
+export function isOpenPalm(landmarks: Landmark[]): boolean {
+	const isExtended = (pair: readonly [number, number]) =>
+		landmarks.length > pair[0] &&
+		landmarks.length > pair[1] &&
+		!isFingerCurled(landmarks, pair[0], pair[1]);
+	return CURL_FINGER_PAIRS.every(isExtended);
 }
 
 /* ---------- Geometri bingkai dua tangan ---------- */

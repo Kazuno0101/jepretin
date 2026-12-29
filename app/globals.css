@@ -167,10 +167,26 @@ body::before {
 	min-width: 0;
 }
 
+/* Desktop: kolom samping PIN di viewport dan scroll DI DALAM panelnya
+   sendiri — halaman tidak ikut memanjang saat galeri/opsi bertambah
+   banyak. max-height = viewport − offset sticky atas − jarak bawah;
+   scrollbar tipis senada kertas (bukan scrollbar browser default).
+   Kolom tengah (kios) tetap tinggi alami; kalau di layar pendek kios
+   lebih tinggi dari viewport, halaman tetap bisa scroll — kolom samping
+   ikut ter-pin sticky. */
 @media (min-width: 1025px) {
 	.studio-side {
 		position: sticky;
 		top: 16px;
+	}
+
+	.studio-side > .booth-panel,
+	.studio-side > .gallery-wrap {
+		max-height: calc(100dvh - 32px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+		scrollbar-color: var(--line) transparent;
 	}
 }
 

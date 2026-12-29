@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	distance,
 	isFist,
+	isOpenPalm,
 	frameCorners,
 	isPinching,
 	pinchMidpoint,
@@ -70,25 +71,25 @@ describe('toPixels', () => {
 	});
 });
 
-describe('isFist', () => {
-	/** Telapak di (0.5, 0.7); jari terentang menjauh ke atas, terlipat dekat telapak. */
-	function handWithFingers(curled: boolean): Landmark[] {
-		const marks: Landmark[] = Array.from({ length: 21 }, () => lm(0.5, 0.7));
-		const pairs = [
-			[8, 6],
-			[12, 10],
-			[16, 14],
-			[20, 18],
-		];
-		for (const [tip, pip] of pairs) {
-			// terentang: ujung jari jauh dari pergelangan (ke atas)
-			marks[tip] = curled ? lm(0.5, 0.66) : lm(0.5, 0.3);
-			// sendi tengah selalu di antara
-			marks[pip] = lm(0.5, 0.5);
-		}
-		return marks;
+/** Telapak di (0.5, 0.7); jari terentang menjauh ke atas, terlipat dekat telapak. */
+function handWithFingers(curled: boolean): Landmark[] {
+	const marks: Landmark[] = Array.from({ length: 21 }, () => lm(0.5, 0.7));
+	const pairs = [
+		[8, 6],
+		[12, 10],
+		[16, 14],
+		[20, 18],
+	];
+	for (const [tip, pip] of pairs) {
+		// terentang: ujung jari jauh dari pergelangan (ke atas)
+		marks[tip] = curled ? lm(0.5, 0.66) : lm(0.5, 0.3);
+		// sendi tengah selalu di antara
+		marks[pip] = lm(0.5, 0.5);
 	}
+	return marks;
+}
 
+describe('isFist', () => {
 	it('true saat minimal 3 jari terlipat (kepalan)', () => {
 		expect(isFist(handWithFingers(true))).toBe(true);
 	});
@@ -113,6 +114,32 @@ describe('isFist', () => {
 		const hand = handWithFingers(true);
 		hand[20] = lm(0.5, 0.3); // kelingking terbuka → 3 terlipat (termasuk telunjuk)
 		expect(isFist(hand)).toBe(true);
+	});
+});
+
+describe('isOpenPalm', () => {
+	it('true saat keempat jari terentang (telapak terbuka / 5 jari)', () => {
+		expect(isOpenPalm(handWithFingers(false))).toBe(true);
+	});
+
+	it('false saat kepalan (semua jari terlipat)', () => {
+		expect(isOpenPalm(handWithFingers(true))).toBe(false);
+	});
+
+	it('false saat pose bingkai: hanya telunjuk terentang', () => {
+		const hand = handWithFingers(true);
+		hand[8] = lm(0.5, 0.3);
+		expect(isOpenPalm(hand)).toBe(false);
+	});
+
+	it('false jika satu jari saja terlipat', () => {
+		const hand = handWithFingers(false);
+		hand[12] = lm(0.5, 0.66); // jari tengah terlipat
+		expect(isOpenPalm(hand)).toBe(false);
+	});
+
+	it('false untuk data landmark kosong', () => {
+		expect(isOpenPalm([])).toBe(false);
 	});
 });
 
