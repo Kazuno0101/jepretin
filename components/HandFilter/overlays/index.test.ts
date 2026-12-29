@@ -23,4 +23,9 @@ describe('registry tema per mode hasil', () => {
 		);
 		expect(photo.some((o) => o.id === 'blur')).toBe(false);
 	});
+
+	it('id tema unik (chips panel + persist settings bergantung padanya)', () => {
+		const ids = OVERLAYS.map((o) => o.id);
+		expect(new Set(ids).size).toBe(ids.length);
+	});
 });

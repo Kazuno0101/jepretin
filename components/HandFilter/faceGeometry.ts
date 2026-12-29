@@ -69,3 +69,64 @@ export function faceAnchor(
 
 	return { top, chin, nose, left, right, width: faceWidth, roll, mouthLeft, mouthRight };
 }
+
+/* ---------- Jangkar mata (untuk kacamata, dsb.) ---------- */
+
+/** Sudut luar & dalam kedua mata (koordinat pupil garis). */
+export const FACE_EYE_L_OUTER = 33;
+export const FACE_EYE_L_INNER = 133;
+export const FACE_EYE_R_INNER = 362;
+export const FACE_EYE_R_OUTER = 263;
+
+/** Jangkar kedua mata (piksel) — dasar penempatan kacamata. */
+export interface EyeAnchor {
+	/** Pusat mata kiri & kanan (midpoint sudut luar+dalam tiap mata). */
+	left: Point;
+	right: Point;
+	/** Jarak antar pusat mata (piksel) — skala lensa & batang kacamata. */
+	width: number;
+	/** Panjang satu mata (piksel, luar→dalam) — lebar lensa. */
+	eyeWidth: number;
+	/** Rotasi kepala (radian) — sama konvensi dengan FaceAnchor.roll. */
+	roll: number;
+}
+
+/**
+ * Hitung jangkar mata dari landmark wajah ternormalisasi (0–1) pada canvas
+ * width×height. null jika landmark tidak lengkap.
+ */
+export function eyeAnchor(
+	landmarks: Landmark[],
+	width: number,
+	height: number,
+): EyeAnchor | null {
+	if (
+		landmarks.length <= FACE_EYE_R_OUTER ||
+		!landmarks[FACE_EYE_L_OUTER] ||
+		!landmarks[FACE_EYE_L_INNER] ||
+		!landmarks[FACE_EYE_R_INNER] ||
+		!landmarks[FACE_EYE_R_OUTER]
+	) {
+		return null;
+	}
+	const px = (lm: Landmark): Point => ({ x: lm.x * width, y: lm.y * height });
+	const lOuter = px(landmarks[FACE_EYE_L_OUTER]);
+	const lInner = px(landmarks[FACE_EYE_L_INNER]);
+	const rInner = px(landmarks[FACE_EYE_R_INNER]);
+	const rOuter = px(landmarks[FACE_EYE_R_OUTER]);
+
+	const left = { x: (lOuter.x + lInner.x) / 2, y: (lOuter.y + lInner.y) / 2 };
+	const right = { x: (rInner.x + rOuter.x) / 2, y: (rInner.y + rOuter.y) / 2 };
+	const eyeWidth =
+		(Math.hypot(lInner.x - lOuter.x, lInner.y - lOuter.y) +
+			Math.hypot(rOuter.x - rInner.x, rOuter.y - rInner.y)) /
+		2;
+
+	return {
+		left,
+		right,
+		width: Math.hypot(right.x - left.x, right.y - left.y) || 1,
+		eyeWidth: eyeWidth || 1,
+		roll: Math.atan2(right.y - left.y, right.x - left.x),
+	};
+}

@@ -18,7 +18,8 @@ import {
 	toPixels,
 } from './gestures';
 import { composePolaroidDataUrl, composeStripDataUrl } from './polaroid';
-import { DEFAULT_PHOTO_FRAME_ID, drawPhotoFrame } from './photoFrames';
+import { drawPhotoFrame } from './photoFrames';
+import { loadSettings, saveSettings } from './settings';
 import PhotoLightbox from './PhotoLightbox';
 import BoothControls from './BoothControls';
 import GalleryShot from './GalleryShot';
@@ -138,21 +139,29 @@ export default function HandFilter() {
 	const camera = useCamera(videoRef);
 
 	const [handDetected, setHandDetected] = useState(false);
+	// Preferensi UI dipersist di localStorage (divalidasi di settings.ts);
+	// komponen hanya dirender client-side (dynamic import ssr:false).
+	const [initialSettings] = useState(() => loadSettings(window.localStorage));
 	// Preset gaya tema aktif (generik; untuk tema Bingkai = filter warna).
 	// Di-reset ke default tema setiap kali ganti tema.
 	const [themePresetId, setThemePresetId] = useState(DEFAULT_FRAME_FILTER_ID);
-	const [photoFrameId, setPhotoFrameId] = useState(DEFAULT_PHOTO_FRAME_ID);
-	const [captureMode, setCaptureMode] = useState<CaptureMode>('single');
+	const [photoFrameId, setPhotoFrameId] = useState(
+		initialSettings.photoFrameId,
+	);
+	const [captureMode, setCaptureMode] = useState<CaptureMode>(
+		initialSettings.captureMode,
+	);
 	// Mode hasil: foto (gesture/countdown) vs video (tombol rekam).
-	const [mediaMode, setMediaMode] = useState<MediaMode>('photo');
+	const [mediaMode, setMediaMode] = useState<MediaMode>(
+		initialSettings.mediaMode,
+	);
 	// Tema aktif disimpan PER MODE hasil — list tema foto & video berbeda
 	// (foto: semua tema kecuali Blur; video: Blur saja), jadi pilihan tiap
 	// mode tidak saling menimpa saat bolak-balik ganti mode. Default foto
 	// = "Bingkai" (fitur andalan port prototipe), default video = "Blur".
-	const [overlayByMode, setOverlayByMode] = useState<Record<MediaMode, string>>({
-		photo: 'frame',
-		video: 'blur',
-	});
+	const [overlayByMode, setOverlayByMode] = useState<Record<MediaMode, string>>(
+		initialSettings.overlayByMode,
+	);
 	const overlayId = overlayByMode[mediaMode];
 	const [photos, setPhotos] = useState<Photo[]>([]);
 	const [flash, setFlash] = useState(false);
@@ -161,6 +170,9 @@ export default function HandFilter() {
 	const [previewId, setPreviewId] = useState<number | null>(null);
 	// true saat "Unduh semua" sedang berjalan (tombol disabled).
 	const [downloadingAll, setDownloadingAll] = useState(false);
+	// Konfirmasi dua-langkah "Hapus semua" di kepala galeri (pola sama
+	// dengan tombol Hapus di LightboxBar).
+	const [confirmClearAll, setConfirmClearAll] = useState(false);
 	// Detik berjalan dari rekaman video aktif (untuk badge REC + label tombol).
 	const [recElapsed, setRecElapsed] = useState(0);
 
@@ -190,6 +202,17 @@ export default function HandFilter() {
 		const next = getOverlay(overlayId);
 		setThemePresetId(next.defaultPresetId ?? next.presets?.[0]?.id ?? '');
 	}, [overlayId]);
+
+	// Persist preferensi UI (validasi ada di settings.ts; kegagalan tulis
+	// diabaikan — mis. mode privat browser).
+	useEffect(() => {
+		saveSettings(window.localStorage, {
+			overlayByMode,
+			photoFrameId,
+			captureMode,
+			mediaMode,
+		});
+	}, [overlayByMode, photoFrameId, captureMode, mediaMode]);
 
 	// Perekam video: merekam canvas (video + efek) via MediaRecorder.
 	const recorder = useRecorder(canvasRef);
@@ -245,6 +268,20 @@ export default function HandFilter() {
 		burstTakenRef.current = 0;
 		burstFramesRef.current = [];
 	}, [grabFrameDataUrl]);
+
+	/**
+	 * Jepret MANUAL: tombol "Jepret sekarang" / tombol Spasi. Jalan penuh
+	 * tanpa gesture — pengguna keyboard/mouse (dan deteksi yang gagal karena
+	 * pencahayaan buruk) tetap bisa memotret. Keputusan sudah eksplisit,
+	 * jadi tanpa countdown; sesi burst & countdown gesture diabaikan supaya
+	 * tidak jepret ganda.
+	 */
+	const manualCapture = useCallback(() => {
+		if (camera.status !== 'active' || mediaMode !== 'photo') return;
+		if (burstActiveRef.current || countdownStartRef.current !== null) return;
+		if (captureMode === 'triple') startBurst();
+		else capturePhoto();
+	}, [camera.status, mediaMode, captureMode, startBurst, capturePhoto]);
 
 	/** Unduh foto sebagai polaroid: komposit bingkai + caption tanggal-jam
 	 *  baru dijalankan saat tombol unduh ditekan (foto asli tetap murni). */
@@ -311,6 +348,68 @@ export default function HandFilter() {
 		);
 		setPreviewId((current) => (current === id ? null : current));
 	}, []);
+
+	/** Timer reset konfirmasi "Hapus semua" (ref + cleanup saat unmount). */
+	const clearAllTimerRef = useRef<number | null>(null);
+	useEffect(
+		() => () => {
+			if (clearAllTimerRef.current !== null)
+				window.clearTimeout(clearAllTimerRef.current);
+		},
+		[],
+	);
+
+	/**
+	 * Hapus SELURUH galeri — dua langkah: klik pertama mengubah tombol jadi
+	 * konfirmasi merah "Hapus semua?", klik kedua barulah menghapus (pola
+	 * sama dengan tombol Hapus di LightboxBar; aksi destruktif massal).
+	 * Blob URL video di-revoke semua supaya tidak bocor memori.
+	 */
+	const clearAllPhotos = useCallback(() => {
+		if (!confirmClearAll) {
+			setConfirmClearAll(true);
+			clearAllTimerRef.current = window.setTimeout(
+				() => setConfirmClearAll(false),
+				3000,
+			);
+			return;
+		}
+		if (clearAllTimerRef.current !== null)
+			window.clearTimeout(clearAllTimerRef.current);
+		setPhotos((prev) => {
+			for (const p of prev) {
+				if (p.kind === 'video' && p.videoUrl) URL.revokeObjectURL(p.videoUrl);
+			}
+			return [];
+		});
+		setPreviewId(null);
+		setConfirmClearAll(false);
+	}, [confirmClearAll]);
+
+	/**
+	 * Shortcut Spasi = jepret manual (mode Foto, kamera aktif). Fokus di
+	 * elemen interaktif (mis. tombol) → Spasi tetap menjalankan perilaku
+	 * native elemen itu, bukan jepret ganda; lightbox terbuka → diabaikan.
+	 */
+	useEffect(() => {
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.code !== 'Space' || e.repeat) return;
+			if (previewId !== null) return;
+			const target = e.target as HTMLElement | null;
+			if (
+				target?.closest(
+					'button, a, input, select, textarea, [contenteditable="true"]',
+				)
+			) {
+				return;
+			}
+			if (camera.status !== 'active' || mediaMode !== 'photo') return;
+			e.preventDefault();
+			manualCapture();
+		};
+		window.addEventListener('keydown', onKeyDown);
+		return () => window.removeEventListener('keydown', onKeyDown);
+	}, [previewId, camera.status, mediaMode, manualCapture]);
 
 	/** Timer badge REC — interval 250ms selama merekam (re-render kecil). */
 	useEffect(() => {
@@ -501,12 +600,14 @@ export default function HandFilter() {
 				}
 			}
 
-			// Pesan status: teks countdown berlaku untuk semua tema; panduan
-			// bingkai dua tangan hanya relevan untuk tema "Bingkai".
+			// Pesan status: teks countdown STABIL (diumumkan sekali oleh screen
+			// reader — angka detik berdetak di kanvas, bukan di teks live region
+			// yang berisik tiap detik); panduan bingkai dua tangan hanya relevan
+			// untuk tema "Bingkai".
 			setStatusNote((prev) => {
 				let next: string | null;
 				if (countdownSeconds !== null) {
-					next = `Kepalan terdeteksi — foto dalam ${countdownSeconds}s…`;
+					next = `Kepalan terdeteksi — foto dalam ${COUNTDOWN_MS / 1000} detik…`;
 				} else if (burstActiveRef.current) {
 					return prev; // sedang di tengah burst — blok burst yang mengatur
 				} else if (mediaMode === 'video') {
@@ -619,12 +720,12 @@ export default function HandFilter() {
 					}
 				} else {
 					burstNextAtRef.current = nowB + BURST_INTERVAL_MS;
+					// Diumumkan sekali per jepretan; hitung mundur antar jepretan
+					// tampil sebagai angka besar di kanvas (bukan teks per-detik).
+					setStatusNote(
+						`Jepretan ${burstTakenRef.current}/${BURST_COUNT} — siap-siap ganti pose.`,
+					);
 				}
-			} else {
-				const nextIn = Math.ceil((burstNextAtRef.current - nowB) / 1000);
-				setStatusNote(
-					`Jepretan ${burstTakenRef.current + 1}/${BURST_COUNT} dalam ${nextIn}s… — siap-siap ganti pose`,
-				);
 			}
 		}
 	}, [
@@ -737,6 +838,7 @@ export default function HandFilter() {
 							}}
 							onStart={() => void camera.start()}
 							onStop={camera.stop}
+							onManualCapture={manualCapture}
 							recorderStatus={recorder.status}
 							recElapsed={recElapsed}
 							onToggleRecording={toggleRecording}
@@ -825,7 +927,11 @@ export default function HandFilter() {
 						<section className='gallery-wrap'>
 							<div className='gallery-head'>
 								<h2 className='section-title'>Hasil jepretan</h2>
-								{photos.length > 0 && (
+							</div>
+							{photos.length > 0 && (
+								// Baris aksi galeri: unduh & hapus semua membagi rata lebar —
+								// target cukup besar di kolom sempit (better-accessibility).
+								<div className='gallery-actions'>
 									<button
 										type='button'
 										className='btn btn--mini'
@@ -834,8 +940,15 @@ export default function HandFilter() {
 									>
 										{downloadingAll ? 'Menyiapkan…' : 'Unduh semua'}
 									</button>
-								)}
-							</div>
+									<button
+										type='button'
+										className={`btn btn--mini btn--stop${confirmClearAll ? ' btn--confirm' : ''}`}
+										onClick={clearAllPhotos}
+									>
+										{confirmClearAll ? 'Hapus semua?' : 'Hapus semua'}
+									</button>
+								</div>
+							)}
 							{photos.length > 0 ? (
 								<div className='gallery'>
 									{photos.map((photo) => (

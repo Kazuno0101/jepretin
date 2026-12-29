@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { faceAnchor } from './faceGeometry';
+import { eyeAnchor, faceAnchor } from './faceGeometry';
 import type { Landmark } from './types';
 
 const lm = (x: number, y: number): Landmark => ({ x, y });
@@ -49,5 +49,61 @@ describe('faceAnchor', () => {
 	it('puncak kepala memakai landmark dahi (10) dalam piksel', () => {
 		const a = faceAnchor(faceWith({ 10: lm(0.25, 0.05) }), 640, 480);
 		expect(a!.top).toEqual({ x: 160, y: 24 });
+	});
+});
+
+describe('eyeAnchor', () => {
+	/** Wajah dummy dengan 4 sudut mata eksplisit (normalisasi 0–1). */
+	function faceWithEyes(
+		lOuter: [number, number],
+		lInner: [number, number],
+		rInner: [number, number],
+		rOuter: [number, number],
+	): Landmark[] {
+		const marks = Array.from({ length: 478 }, () => lm(0.5, 0.3));
+		marks[33] = lm(lOuter[0], lOuter[1]);
+		marks[133] = lm(lInner[0], lInner[1]);
+		marks[362] = lm(rInner[0], rInner[1]);
+		marks[263] = lm(rOuter[0], rOuter[1]);
+		return marks;
+	}
+
+	it('null jika landmark tidak lengkap', () => {
+		expect(eyeAnchor([lm(0.5, 0.5)], 640, 480)).toBeNull();
+	});
+
+	it('pusat mata = midpoint sudut luar+dalam tiap mata', () => {
+		const a = eyeAnchor(
+			faceWithEyes([0.4, 0.3], [0.46, 0.3], [0.54, 0.3], [0.6, 0.3]),
+			640,
+			480,
+		);
+		expect(a).not.toBeNull();
+		expect(a!.left.x).toBeCloseTo(0.43 * 640);
+		expect(a!.left.y).toBeCloseTo(0.3 * 480);
+		expect(a!.right.x).toBeCloseTo(0.57 * 640);
+		expect(a!.right.y).toBeCloseTo(0.3 * 480);
+		expect(a!.width).toBeCloseTo(0.14 * 640);
+		expect(a!.roll).toBe(0);
+	});
+
+	it('eyeWidth = rata-rata panjang kedua mata', () => {
+		const a = eyeAnchor(
+			faceWithEyes([0.4, 0.3], [0.46, 0.3], [0.54, 0.3], [0.58, 0.3]),
+			640,
+			480,
+		);
+		// Kiri 0.06*640 = 38.4; kanan 0.04*640 = 25.6 → rata-rata 32.
+		expect(a!.eyeWidth).toBeCloseTo(32);
+	});
+
+	it('roll mengikuti kemiringan garis antar pusat mata', () => {
+		const a = eyeAnchor(
+			faceWithEyes([0.4, 0.28], [0.46, 0.28], [0.54, 0.32], [0.6, 0.32]),
+			640,
+			480,
+		);
+		// dx = 0.14*640 = 89.6, dy = 0.04*480 = 19.2.
+		expect(a!.roll).toBeCloseTo(Math.atan2(19.2, 89.6));
 	});
 });

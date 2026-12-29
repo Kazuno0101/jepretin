@@ -1,0 +1,1747 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "O2NAM",
+          "x": 0,
+          "y": 0,
+          "name": "Studio Improve Desktop",
+          "width": 1440,
+          "fill": "$paper",
+          "layout": "vertical",
+          "gap": 24,
+          "padding": 40,
+          "clip": true,
+          "children": [
+            {
+              "type": "text",
+              "id": "f64dJ",
+              "name": "Judul",
+              "fill": "$ink",
+              "fontFamily": "Fraunces",
+              "fontSize": 22,
+              "fontWeight": "600",
+              "content": "Jepretin — putaran improve, Des 2026"
+            },
+            {
+              "type": "frame",
+              "id": "o4XNj",
+              "name": "Studio Grid",
+              "width": "fill_container",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "z1vhl",
+                  "name": "Panel Kontrol",
+                  "width": 240,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$paper2",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Eb9pk",
+                      "name": "Tombol Stop Kamera",
+                      "width": "fill_container",
+                      "stroke": "#d64518",
+                      "strokeWidth": 1,
+                      "cornerRadius": 8,
+                      "padding": [
+                        11,
+                        22
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "I9fOF",
+                          "name": "Label",
+                          "fill": "$vermilion",
+                          "fontFamily": "Instrument Sans",
+                          "fontSize": 14,
+                          "fontWeight": "600",
+                          "content": "Hentikan kamera"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EMmGR",
+                      "name": "Grup Mode",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iXCgf",
+                          "name": "Label Mode",
+                          "fill": "$ink-soft",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal",
+                          "content": "MODE"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rsgDY",
+                          "name": "Segmented Mode",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "G49YSS",
+                              "name": "Chip Foto",
+                              "width": "fill_container",
+                              "fill": "$ink",
+                              "cornerRadius": 999,
+                              "padding": [
+                                9,
+                                0
+                              ],
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Vmgqp",
+                                  "name": "Teks",
+                                  "fill": "$paper",
+                                  "fontFamily": "IBM Plex Mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "FOTO"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "B6rF8",
+                              "name": "Chip Video",
+                              "width": "fill_container",
+                              "stroke": "$line",
+                              "strokeWidth": 1,
+                              "cornerRadius": 999,
+                              "padding": [
+                                9,
+                                0
+                              ],
+                              "justifyContent": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZoQCq",
+                                  "name": "Teks",
+                                  "fill": "$ink-soft",
+                                  "fontFamily": "IBM Plex Mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "VIDEO"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HQHPT",
+                      "name": "Grup Jepret Manual",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "yuZmd",
+                          "name": "Tombol Jepret Sekarang",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": 1,
+                          "cornerRadius": 8,
+                          "padding": [
+                            11,
+                            22
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "yBFrB",
+                              "name": "Label",
+                              "fill": "$ink",
+                              "fontFamily": "Instrument Sans",
+                              "fontSize": 14,
+                              "fontWeight": "600",
+                              "content": "Jepret sekarang"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "z7Z81",
+                          "name": "Baris Hint",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "U9xrkv",
+                              "name": "Hint Kiri",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bDdgi",
+                                  "name": "Teks",
+                                  "fill": "$ink-soft",
+                                  "fontFamily": "Instrument Sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "atau tekan"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "STAnF",
+                                  "name": "Kbd Spasi",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 4,
+                                  "padding": [
+                                    2,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "QYPXa",
+                                      "name": "Teks",
+                                      "fill": "$ink",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 10,
+                                      "fontWeight": "normal",
+                                      "content": "SPASI"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "mRafO",
+                              "name": "Tag Baru",
+                              "fill": "$vermilion",
+                              "cornerRadius": 999,
+                              "padding": [
+                                2,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "lHKWH",
+                                  "name": "Teks",
+                                  "fill": "$paper",
+                                  "fontFamily": "IBM Plex Mono",
+                                  "fontSize": 9,
+                                  "fontWeight": "normal",
+                                  "content": "BARU"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S4VWei",
+                      "name": "Disclosure Opsi",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "cornerRadius": 8,
+                      "gap": 8,
+                      "padding": [
+                        11,
+                        22
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mTZBi",
+                          "name": "Label",
+                          "fill": "$ink",
+                          "fontFamily": "Instrument Sans",
+                          "fontSize": 14,
+                          "fontWeight": "600",
+                          "content": "Opsi jepret"
+                        },
+                        {
+                          "type": "text",
+                          "id": "YU8Vg",
+                          "name": "Chevron",
+                          "fill": "$ink",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "v"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tFuEY",
+                      "name": "Grup Osi",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "O9mUql",
+                          "name": "Grup TEMA",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "AoZHb",
+                              "name": "Label TEMA",
+                              "fill": "$ink-soft",
+                              "fontFamily": "IBM Plex Mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal",
+                              "content": "TEMA"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "AB9fB",
+                              "name": "Baris Chip",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "VbbJs",
+                                  "name": "Chip CAHAYA",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "lIRFM",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "CAHAYA"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "m8kjxE",
+                                  "name": "Chip RANGKA",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "jpgkz",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "RANGKA"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "T78ZY",
+                              "name": "Baris Chip",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "nXdoI",
+                                  "name": "Chip KILAU",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "rqUc3",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "KILAU"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "gQx9H",
+                                  "name": "Chip BINGKAI",
+                                  "stroke": "$ink",
+                                  "strokeWidth": 1,
+                                  "fill": "$ink",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "xkUhn",
+                                      "name": "Teks",
+                                      "fill": "$paper",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "BINGKAI"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "DV5JN",
+                              "name": "Baris Chip",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "BH357",
+                                  "name": "Chip KUCING",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "OQn8y",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "KUCING"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "afvXI",
+                                  "name": "Chip TOPI",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ZPMgq",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "TOPI"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "wkk6J",
+                              "name": "Baris Chip",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "OEeUM",
+                                  "name": "Chip HATI",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "t4O4vM",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "HATI"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "N3ni8Q",
+                                  "name": "Chip BINTANG",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "HG1CO",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "BINTANG"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GqJ7K",
+                              "name": "Baris Chip",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "U7IDI",
+                                  "name": "Chip KACAMATA",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "B6gl4",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "KACAMATA"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "qJ7dc",
+                                      "x": -8,
+                                      "y": -10,
+                                      "name": "Tag Baru Tema",
+                                      "layoutPosition": "absolute",
+                                      "fill": "$vermilion",
+                                      "cornerRadius": 999,
+                                      "padding": [
+                                        2,
+                                        8
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "x5iD5",
+                                          "name": "Teks",
+                                          "fill": "$paper",
+                                          "fontFamily": "IBM Plex Mono",
+                                          "fontSize": 9,
+                                          "fontWeight": "normal",
+                                          "content": "BARU"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "aK7XW",
+                                  "name": "Chip KOMIK",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "TiOsf",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "KOMIK"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "mUWem",
+                                      "x": -8,
+                                      "y": -10,
+                                      "name": "Tag Baru Tema",
+                                      "layoutPosition": "absolute",
+                                      "fill": "$vermilion",
+                                      "cornerRadius": 999,
+                                      "padding": [
+                                        2,
+                                        8
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "kb2kF",
+                                          "name": "Teks",
+                                          "fill": "$paper",
+                                          "fontFamily": "IBM Plex Mono",
+                                          "fontSize": 9,
+                                          "fontWeight": "normal",
+                                          "content": "BARU"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "OqF9k",
+                              "name": "Baris Chip",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "qxDdQ",
+                                  "name": "Chip TV RETRO",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "x1mCU6",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "TV RETRO"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "xoZlI",
+                                      "x": -8,
+                                      "y": -10,
+                                      "name": "Tag Baru Tema",
+                                      "layoutPosition": "absolute",
+                                      "fill": "$vermilion",
+                                      "cornerRadius": 999,
+                                      "padding": [
+                                        2,
+                                        8
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "TUE1z",
+                                          "name": "Teks",
+                                          "fill": "$paper",
+                                          "fontFamily": "IBM Plex Mono",
+                                          "fontSize": 9,
+                                          "fontWeight": "normal",
+                                          "content": "BARU"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "H1Kz9O",
+                          "name": "Grup GAYA",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "W9BtY",
+                              "name": "Label GAYA",
+                              "fill": "$ink-soft",
+                              "fontFamily": "IBM Plex Mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal",
+                              "content": "GAYA"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "vPCtT",
+                              "name": "Baris Chip",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "O2JEOW",
+                                  "name": "Chip VIVID",
+                                  "stroke": "$ink",
+                                  "strokeWidth": 1,
+                                  "fill": "$ink",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "kIpji",
+                                      "name": "Teks",
+                                      "fill": "$paper",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "VIVID"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "sdE1j",
+                                  "name": "Chip SEPIA",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "EDLXY",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "SEPIA"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "j9p3k",
+                                  "name": "Chip INVERT",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "iNxNF",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "INVERT"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Vv4dC",
+                              "name": "Baris Chip",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Y2Bvi",
+                                  "name": "Chip DINGIN",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "Fw4Mx",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "DINGIN"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "rZDWt",
+                                  "name": "Chip MONO",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "i0ZOUV",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "MONO"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "IjdJk",
+                          "name": "Grup BINGKAI CETAK",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "WAr58",
+                              "name": "Label BINGKAI CETAK",
+                              "fill": "$ink-soft",
+                              "fontFamily": "IBM Plex Mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal",
+                              "content": "BINGKAI CETAK"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "FrXvU",
+                              "name": "Baris Chip",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Ow2G2",
+                                  "name": "Chip POLAROID",
+                                  "stroke": "$ink",
+                                  "strokeWidth": 1,
+                                  "fill": "$ink",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "snZdZ",
+                                      "name": "Teks",
+                                      "fill": "$paper",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "POLAROID"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "wr3FT",
+                                  "name": "Chip FILM",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "B75am",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "FILM"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "XBBcA",
+                              "name": "Baris Chip",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Gec3j",
+                                  "name": "Chip VIGNETTE",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "fill": "$paper2",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ONiJ7",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "VIGNETTE"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "x4lGS3",
+                          "name": "Grup MODE JEPRETAN",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "B1bGGk",
+                              "name": "Label MODE JEPRETAN",
+                              "fill": "$ink-soft",
+                              "fontFamily": "IBM Plex Mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal",
+                              "content": "MODE JEPRETAN"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "O4LXo0",
+                              "name": "Segmented Jepretan",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "OoZKp",
+                                  "name": "Chip 1x",
+                                  "width": "fill_container",
+                                  "fill": "$ink",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    0
+                                  ],
+                                  "justifyContent": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "fdKV4",
+                                      "name": "Teks",
+                                      "fill": "$paper",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "1x"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "B6aCVS",
+                                  "name": "Chip 3x",
+                                  "width": "fill_container",
+                                  "stroke": "$line",
+                                  "strokeWidth": 1,
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    9,
+                                    0
+                                  ],
+                                  "justifyContent": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "TWbLn",
+                                      "name": "Teks",
+                                      "fill": "$ink-soft",
+                                      "fontFamily": "IBM Plex Mono",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal",
+                                      "content": "3x STRIP"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Li7no",
+                  "name": "Kios Kamera",
+                  "width": 848,
+                  "stroke": "$camera-border",
+                  "strokeWidth": 1,
+                  "fill": "$camera",
+                  "cornerRadius": 20,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ZGvnk",
+                      "name": "Marquee",
+                      "width": "fill_container",
+                      "fill": "$vermilion",
+                      "cornerRadius": 8,
+                      "padding": [
+                        10,
+                        16
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "BAj76",
+                          "name": "Judul Marquee",
+                          "fill": "$paper",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 12,
+                          "fontWeight": "600",
+                          "content": "JEPRETIN"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "LKg9H",
+                          "name": "Lampu",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "LrSY8",
+                              "name": "Bohlam 1",
+                              "width": 6,
+                              "height": 6,
+                              "fill": "$paper"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "Hyg7l",
+                              "name": "Bohlam 2",
+                              "opacity": 0.35,
+                              "width": 6,
+                              "height": 6,
+                              "fill": "$paper"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "AX4DH",
+                              "name": "Bohlam 3",
+                              "width": 6,
+                              "height": 6,
+                              "fill": "$paper"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "kiWSw",
+                              "name": "Bohlam 4",
+                              "opacity": 0.35,
+                              "width": 6,
+                              "height": 6,
+                              "fill": "$paper"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "tZnJW",
+                              "name": "Bohlam 5",
+                              "width": 6,
+                              "height": 6,
+                              "fill": "$paper"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "dhuTh",
+                              "name": "Bohlam 6",
+                              "opacity": 0.35,
+                              "width": 6,
+                              "height": 6,
+                              "fill": "$paper"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "N5i7D",
+                              "name": "Bohlam 7",
+                              "width": 6,
+                              "height": 6,
+                              "fill": "$paper"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "lDGvS",
+                              "name": "Bohlam 8",
+                              "opacity": 0.35,
+                              "width": 6,
+                              "height": 6,
+                              "fill": "$paper"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vJYEA",
+                      "name": "Readout",
+                      "width": "fill_container",
+                      "stroke": "#3a3742",
+                      "strokeWidth": 1,
+                      "fill": "$camera",
+                      "cornerRadius": 10,
+                      "gap": 10,
+                      "padding": [
+                        11,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "Vf6z7",
+                          "name": "Dot Status",
+                          "width": 8,
+                          "height": 8,
+                          "fill": "$good"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jC4H4",
+                          "name": "Teks Status",
+                          "width": "fill_container",
+                          "fill": "$camera-text",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "Bingkai aktif — kepalkan salah satu tangan untuk mulai foto.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "T8eIME",
+                          "name": "Tag On-Device",
+                          "stroke": "#ef6a3f",
+                          "strokeWidth": 1,
+                          "cornerRadius": 999,
+                          "padding": [
+                            2,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "BTfSm",
+                              "name": "Teks",
+                              "fill": "$vermilion2",
+                              "fontFamily": "IBM Plex Mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "ON-DEVICE"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "TyX5V",
+                      "name": "Stage",
+                      "metadata": {
+                        "type": "unsplash",
+                        "username": "andreeapop_",
+                        "link": "https://unsplash.com/@andreeapop_",
+                        "author": "Andreea Pop"
+                      },
+                      "width": "fill_container",
+                      "height": 618,
+                      "stroke": "#26232b",
+                      "strokeWidth": 1,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1592173941741-644a39e501ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTg1MzAwMjd8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8,
+                      "clip": true
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dkcqU",
+                      "name": "Slot",
+                      "width": "fill_container",
+                      "height": 16,
+                      "fill": "$slot",
+                      "cornerRadius": 999
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "B1UEpJ",
+                  "name": "Panel Galeri",
+                  "width": 240,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$paper2",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zijZc",
+                      "name": "Kepala Galeri",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oSlJS",
+                          "name": "Judul Galeri",
+                          "fill": "$vermilion",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal",
+                          "content": "HASIL JEPRETAN"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "yFFSl",
+                          "name": "Garis",
+                          "width": "fill_container",
+                          "height": 1,
+                          "fill": "$line"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VOjuN",
+                      "name": "Baris Aksi",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "CDMWX",
+                          "name": "Tombol Unduh Semua",
+                          "width": "fill_container",
+                          "fill": "$ink",
+                          "cornerRadius": 999,
+                          "padding": [
+                            7,
+                            0
+                          ],
+                          "justifyContent": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "yURYv",
+                              "name": "Teks",
+                              "fill": "$paper",
+                              "fontFamily": "Instrument Sans",
+                              "fontSize": 12,
+                              "fontWeight": "600",
+                              "content": "Unduh semua"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ghb0y",
+                          "name": "Tombol Hapus Semua",
+                          "width": "fill_container",
+                          "stroke": "$vermilion",
+                          "strokeWidth": 1,
+                          "cornerRadius": 999,
+                          "padding": [
+                            7,
+                            0
+                          ],
+                          "justifyContent": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "PWmFb",
+                              "name": "Teks",
+                              "fill": "$vermilion",
+                              "fontFamily": "Instrument Sans",
+                              "fontSize": 12,
+                              "fontWeight": "600",
+                              "content": "Hapus semua"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "I1EEga",
+                              "x": -8,
+                              "y": -10,
+                              "name": "Tag Baru Hapus",
+                              "layoutPosition": "absolute",
+                              "fill": "$vermilion",
+                              "cornerRadius": 999,
+                              "padding": [
+                                2,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "O1nbex",
+                                  "name": "Teks",
+                                  "fill": "$paper",
+                                  "fontFamily": "IBM Plex Mono",
+                                  "fontSize": 9,
+                                  "fontWeight": "normal",
+                                  "content": "BARU"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HvaHY",
+                      "name": "Grid Kartu",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "rhDb7",
+                          "name": "Baris Kartu 1",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "u1XTD",
+                              "name": "Kartu Polaroid 1",
+                              "width": "fill_container",
+                              "stroke": "$line",
+                              "strokeWidth": 1,
+                              "fill": "$paper2",
+                              "cornerRadius": 4,
+                              "layout": "vertical",
+                              "padding": [
+                                7,
+                                7,
+                                0,
+                                7
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "QVfNt",
+                                  "name": "Foto 1",
+                                  "width": "fill_container",
+                                  "height": 76,
+                                  "fill": "#c9c2b4",
+                                  "cornerRadius": 2
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "e7yFl7",
+                                  "name": "Caption 1",
+                                  "fill": "$ink-soft",
+                                  "fontFamily": "Caveat",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal",
+                                  "content": "29 Des 21.01"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "b374qe",
+                              "name": "Kartu Polaroid 2",
+                              "width": "fill_container",
+                              "stroke": "$line",
+                              "strokeWidth": 1,
+                              "fill": "$paper2",
+                              "cornerRadius": 4,
+                              "layout": "vertical",
+                              "padding": [
+                                7,
+                                7,
+                                0,
+                                7
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "USlGe",
+                                  "name": "Foto 2",
+                                  "width": "fill_container",
+                                  "height": 76,
+                                  "fill": "#c9c2b4",
+                                  "cornerRadius": 2
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Jjoys",
+                                  "name": "Caption 2",
+                                  "fill": "$ink-soft",
+                                  "fontFamily": "Caveat",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal",
+                                  "content": "29 Des 21.02"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "JB94H",
+                          "name": "Baris Kartu 2",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "yxV6P",
+                              "name": "Kartu Polaroid 3",
+                              "width": "fill_container",
+                              "stroke": "$line",
+                              "strokeWidth": 1,
+                              "fill": "$paper2",
+                              "cornerRadius": 4,
+                              "layout": "vertical",
+                              "padding": [
+                                7,
+                                7,
+                                0,
+                                7
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "guTGf",
+                                  "name": "Foto 3",
+                                  "width": "fill_container",
+                                  "height": 76,
+                                  "fill": "#c9c2b4",
+                                  "cornerRadius": 2
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "e7a59e",
+                                  "name": "Caption 3",
+                                  "fill": "$ink-soft",
+                                  "fontFamily": "Caveat",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal",
+                                  "content": "29 Des 21.03"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "O08vnV",
+                              "name": "Kartu Polaroid 4",
+                              "width": "fill_container",
+                              "stroke": "$line",
+                              "strokeWidth": 1,
+                              "fill": "$paper2",
+                              "cornerRadius": 4,
+                              "layout": "vertical",
+                              "padding": [
+                                7,
+                                7,
+                                0,
+                                7
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "I8cbN",
+                                  "name": "Foto 4",
+                                  "width": "fill_container",
+                                  "height": 76,
+                                  "fill": "#c9c2b4",
+                                  "cornerRadius": 2
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "m3OQOu",
+                                  "name": "Caption 4",
+                                  "fill": "$ink-soft",
+                                  "fontFamily": "Caveat",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal",
+                                  "content": "29 Des 21.04"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "X0JYjJ",
+              "name": "Catatan",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "nd0Dx",
+                  "name": "Catatan 1",
+                  "width": "fill_container",
+                  "fill": "$ink-soft",
+                  "fontFamily": "Instrument Sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "content": "1. Jepret manual: tombol + tombol Spasi — jalan keyboard/mouse penuh, tanpa gesture (aksesibilitas).",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "wzyuY",
+                  "name": "Catatan 2",
+                  "width": "fill_container",
+                  "fill": "$ink-soft",
+                  "fontFamily": "Instrument Sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "content": "2. Hapus semua: dua langkah konfirmasi ala tombol Hapus lightbox; blob URL video di-revoke.",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "kZ9eZ",
+                  "name": "Catatan 3",
+                  "width": "fill_container",
+                  "fill": "$ink-soft",
+                  "fontFamily": "Instrument Sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "content": "3. Status countdown statis di readout (angka detik hanya di kanvas) — region live tidak berisik tiap detik.",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "Fkrpi",
+                  "name": "Catatan 4",
+                  "width": "fill_container",
+                  "fill": "$ink-soft",
+                  "fontFamily": "Instrument Sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "content": "4. Pilihan tema/mode/bingkai dipersist di localStorage — reload tidak reset.",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "DMSsj",
+                  "name": "Catatan 5",
+                  "width": "fill_container",
+                  "fill": "$ink-soft",
+                  "fontFamily": "Instrument Sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "content": "5. Tiga tema baru: Kacamata (lensa di mata, gaya Bulat/Hati/Bintang), Komik (pop-art + titik ben-day), TV Retro (scanline + ghost + vignette) — semua statis & tanpa gesture.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "paper": {
+      "type": "color",
+      "value": "#f4f0e6"
+    },
+    "paper2": {
+      "type": "color",
+      "value": "#fdfcf7"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#1c1917"
+    },
+    "ink-soft": {
+      "type": "color",
+      "value": "#6f6759"
+    },
+    "line": {
+      "type": "color",
+      "value": "#8a857c"
+    },
+    "vermilion": {
+      "type": "color",
+      "value": "#b23411"
+    },
+    "vermilion2": {
+      "type": "color",
+      "value": "#ef6a3f"
+    },
+    "camera": {
+      "type": "color",
+      "value": "#121014"
+    },
+    "camera-border": {
+      "type": "color",
+      "value": "#2a2731"
+    },
+    "camera-text": {
+      "type": "color",
+      "value": "#ded7c8"
+    },
+    "good": {
+      "type": "color",
+      "value": "#4ade80"
+    },
+    "bad": {
+      "type": "color",
+      "value": "#f87171"
+    },
+    "slot": {
+      "type": "color",
+      "value": "#0a090b"
+    }
+  },
+  "fileToken": "e93e5e37-c01e-4497-8247-1f257276141d"
+}

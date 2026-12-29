@@ -594,6 +594,30 @@ body::before {
 	padding-inline-start: 2px;
 }
 
+/* Hint kecil di bawah tombol (mis. "atau tekan Spasi") — informasi
+   shortcut eksplisit, bukan tersembunyi (better-writing). */
+.group-hint {
+	font-size: 12px;
+	line-height: 1.4;
+	color: var(--ink-soft);
+	text-align: center;
+	padding-inline-start: 2px;
+}
+
+.group-hint kbd {
+	font-family: var(--mono);
+	font-size: 10px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 2px 7px;
+	border: 1px solid var(--line);
+	border-bottom-width: 2px; /* tepi bawah lebih tebal = kesan kunci fisik */
+	border-radius: 4px;
+	background: var(--paper);
+	color: var(--ink);
+	white-space: nowrap;
+}
+
 .btn {
 	appearance: none;
 	border: 1px solid var(--ink);
@@ -752,6 +776,20 @@ body::before {
 .gallery-head .section-title {
 	flex: 1;
 	margin: 0;
+}
+
+/* Baris aksi galeri (Unduh semua / Hapus semua): membagi rata lebar kolom
+   sempit — dua target tetap lapang; Hapus semua pakai varian merah stop
+   (aksi destruktif) dengan konfirmasi dua-langkah ala lightbox. */
+.gallery-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.gallery-actions .btn {
+	flex: 1;
+	justify-content: center;
 }
 
 .btn--mini {
@@ -929,9 +967,11 @@ body::before {
 	border-color: rgba(252, 165, 165, 0.5);
 }
 
-/* Langkah konfirmasi hapus: isi merah bahaya = perlakuan berbeda untuk
-   aksi destruktif (teks gelap di atas #f87171 ≈ 6.8:1, terukur). */
-.lightbox-actions .btn--stop.btn--confirm {
+/* Langkah konfirmasi hapus (per item di lightbox & "Hapus semua" galeri):
+   isi merah bahaya = perlakuan berbeda untuk aksi destruktif (teks gelap
+   di atas #f87171 ≈ 6.8:1, terukur). Specificity .btn.btn--stop.btn--confirm
+   menang atas varian dasar & konteks lightbox tanpa selector konteks. */
+.btn.btn--stop.btn--confirm {
 	background: var(--bad);
 	color: var(--camera);
 	border-color: var(--bad);

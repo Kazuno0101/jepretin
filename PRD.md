@@ -30,6 +30,7 @@ Status: hobi/personal project, iteratif — mulai dari prototipe sederhana, dike
 
 ### 4.2 Nice-to-have (iterasi berikutnya)
 
+- Jalan penuh tanpa gesture untuk aksi jepret (tombol "Jepret sekarang" + shortcut Spasi). *(sudah tercapai)*
 - Beberapa pilihan filter/tema yang bisa dipilih user (switch overlay asset). *(sudah tercapai: Cahaya/Rangka/Kilau/Bingkai + preset warna)*
 - Multi-gesture (tangan terbuka, mengepal, thumbs up, dll). *(sebagian tercapai: pinch + kepalan)*
 - Rekam/screenshot hasil filter (simpan sebagai gambar). *(sudah tercapai: auto-capture via kepalan + galeri unduh)*

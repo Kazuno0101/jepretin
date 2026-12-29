@@ -38,6 +38,8 @@ export interface BoothControlsProps {
 	// ── Mode hasil: foto (gesture) vs video (tombol rekam) ───────────
 	mediaMode: MediaMode;
 	onMediaModeChange: (mode: MediaMode) => void;
+	/** Jepret manual (tombol "Jepret sekarang" / Spasi) — hanya mode Foto. */
+	onManualCapture: () => void;
 	onStart: () => void;
 	onStop: () => void;
 	// ── Rekam video (canvas captureStream + MediaRecorder) ─────────────
@@ -62,6 +64,7 @@ export default function BoothControls({
 	onCaptureModeChange,
 	mediaMode,
 	onMediaModeChange,
+	onManualCapture,
 	onStart,
 	onStop,
 	recorderStatus,
@@ -129,6 +132,25 @@ export default function BoothControls({
 					</button>
 				</div>
 			</div>
+
+			{/* ── Jepret manual — hanya di mode Foto & kamera aktif ──────────
+			    Jalan penuh tanpa gesture: tombol biasa + shortcut Spasi
+			    (bilangan di HandFilter). Tanpa countdown — keputusan sudah
+			    eksplisit. Simetri dengan tombol "Rekam video" di mode Video. */}
+			{mediaMode === 'photo' && isRunning && (
+				<div className="control-group">
+					<button
+						type="button"
+						className="btn btn--ghost btn--full"
+						onClick={onManualCapture}
+					>
+						Jepret sekarang
+					</button>
+					<span className="group-hint">
+						atau tekan <kbd>Spasi</kbd>
+					</span>
+				</div>
+			)}
 
 			{/* ── Rekam video — hanya di mode Video (dan browser mendukung) ──
 			    Merekam canvas (video + efek). Saat aktif berubah jadi tombol

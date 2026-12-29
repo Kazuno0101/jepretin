@@ -10,6 +10,9 @@ import cat from './cat';
 import hat from './hat';
 import heart from './heart';
 import star from './star';
+import glasses from './glasses';
+import comic from './comic';
+import tv from './tv';
 import type { OverlayModule } from '../types';
 
 export const OVERLAYS: OverlayModule[] = [
@@ -22,6 +25,9 @@ export const OVERLAYS: OverlayModule[] = [
 	hat,
 	heart,
 	star,
+	glasses,
+	comic,
+	tv,
 ];
 
 export function getOverlay(id: string): OverlayModule {
