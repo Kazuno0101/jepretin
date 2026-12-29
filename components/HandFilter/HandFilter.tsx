@@ -12,7 +12,6 @@ import { useRecorder, type RecorderStatus } from './useRecorder';
 import {
 	FIST_HOLD_MS,
 	frameCorners,
-	isFist,
 	isOpenPalm,
 	isPinching,
 	pinchMidpoint,
@@ -116,7 +115,7 @@ const STATUS: Record<Phase, { label: string; tone: Tone }> = {
 		tone: 'warn',
 	},
 	'active-tracking': {
-		label: 'Melacak tangan — kepalkan/rentangkan 5 jari untuk foto, cubit jempol & telunjuk untuk percikan.',
+		label: 'Melacak tangan — rentangkan 5 jari untuk foto, cubit jempol & telunjuk untuk percikan.',
 		tone: 'good',
 	},
 };
@@ -195,7 +194,7 @@ export default function HandFilter() {
 	// Countdown auto-capture (fitur tema "Bingkai", port dari index.html).
 	const countdownStartRef = useRef<number | null>(null);
 	const cooldownUntilRef = useRef(0);
-	// Anti-pemicu palsu: gesture pemicu (kepalan / telapak terbuka) harus
+	// Anti-pemicu palsu: gesture pemicu (telapak terbuka) harus
 	// ditahan sebelum countdown mulai.
 	const gestureSinceRef = useRef<number | null>(null);
 	// Burst mode 3× digerakkan dari loop render (bukan setTimeout) supaya
@@ -583,18 +582,17 @@ export default function HandFilter() {
 		ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
 		// ---- Countdown auto-capture (aktif di SEMUA tema, hanya MODE FOTO) ----
-		// Kepal ATAU rentangkan (5 jari) salah satu tangan -> tahan sebentar
-		// -> timer 5 detik -> foto otomatis. Di mode video diabaikan —
-		// jepret foto & rekam tidak bercampur.
+		// Rentangkan (buka) salah satu tangan -> tahan sebentar -> timer
+		// 5 detik -> foto otomatis. Kepalan BUKAN pemicu lagi (permintaan
+		// user: rentangkan saja). Di mode video diabaikan — jepret foto &
+		// rekam tidak bercampur.
 		let countdownSeconds: number | null = null;
 		let captureNow = false;
 		{
 			const now = performance.now();
 			const triggerNow =
 				mediaMode === 'photo' &&
-				handsRef.current.some(
-					(h) => isFist(h.landmarks) || isOpenPalm(h.landmarks),
-				);
+				handsRef.current.some((h) => isOpenPalm(h.landmarks));
 			const inCooldown = now < cooldownUntilRef.current;
 
 			// Gesture pemicu harus ditahan sebentar (FIST_HOLD_MS) sebelum
@@ -616,7 +614,7 @@ export default function HandFilter() {
 				const remaining = COUNTDOWN_MS - (now - countdownStartRef.current);
 				if (remaining <= 0) {
 					captureNow = true;
-					// Cooldown diperpanjang selama burst supaya kepalan tidak
+					// Cooldown diperpanjang selama burst supaya telapak tidak
 					// memicu countdown baru di tengah strip 3×.
 					cooldownUntilRef.current =
 						now +
@@ -639,16 +637,16 @@ export default function HandFilter() {
 				} else if (burstActiveRef.current) {
 					return prev; // sedang di tengah burst — blok burst yang mengatur
 				} else if (mediaMode === 'video') {
-					// Mode video: kepalan diabaikan — pandu ke tombol rekam.
+					// Mode video: gesture pemicu diabaikan — pandu ke tombol rekam.
 					next = 'Mode video — tekan "Rekam video" untuk mulai merekam.';
 				} else if (overlay.id !== 'frame') {
 					next =
 						handsRef.current.length > 0 ?
-							'Kepalkan atau rentangkan 5 jari salah satu tangan untuk mulai foto.'
+							'Rentangkan 5 jari salah satu tangan untuk mulai foto.'
 						:	null;
 				} else if (handsRef.current.length === 2) {
 					next =
-						'Bingkai aktif — kepalkan atau rentangkan 5 jari salah satu tangan untuk mulai foto.';
+						'Bingkai aktif — rentangkan 5 jari salah satu tangan untuk mulai foto.';
 				} else if (handsRef.current.length === 1) {
 					next = 'Satu tangan terdeteksi — rentangkan tangan kedua juga.';
 				} else {

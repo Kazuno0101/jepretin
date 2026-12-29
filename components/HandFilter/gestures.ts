@@ -91,17 +91,20 @@ export function isFist(landmarks: Landmark[]): boolean {
 }
 
 /**
- * true jika keempat jari TERENTANG (telapak terbuka / "5 jari") —
- * pemicu countdown alternatif selain kepalan. Pose "bingkai" (jempol +
- * telunjuk terbuka, tiga jari lain terlipat) tidak lolos karena hanya
- * telunjuk yang terentang; kepalan juga tidak (semua terlipat).
+ * true jika minimal 3 dari 4 jari TERENTANG dan telunjuk ikut terentang
+ * (telapak terbuka / "5 jari") — pemicu countdown foto. Syarat telunjuk
+ * penting: pose "bingkai" membuka jempol+telunjuk sambil melipat tiga
+ * jari lain — tanpa syarat ini, membentuk bingkai sendiri memicu foto.
+ * Toleransi 3/4 (bukan 4/4): kelingking/cincin sering tampak "terlipat"
+ * di proyeksi 2D walau telapak terbuka penuh.
  */
 export function isOpenPalm(landmarks: Landmark[]): boolean {
 	const isExtended = (pair: readonly [number, number]) =>
 		landmarks.length > pair[0] &&
 		landmarks.length > pair[1] &&
 		!isFingerCurled(landmarks, pair[0], pair[1]);
-	return CURL_FINGER_PAIRS.every(isExtended);
+	const extendedCount = CURL_FINGER_PAIRS.filter(isExtended).length;
+	return extendedCount >= 3 && isExtended(CURL_FINGER_PAIRS[0]);
 }
 
 /* ---------- Geometri bingkai dua tangan ---------- */

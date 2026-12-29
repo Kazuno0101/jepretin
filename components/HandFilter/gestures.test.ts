@@ -122,6 +122,12 @@ describe('isOpenPalm', () => {
 		expect(isOpenPalm(handWithFingers(false))).toBe(true);
 	});
 
+	it('true saat 3 dari 4 jari terentang (kelingking tampak terlipat di proyeksi 2D)', () => {
+		const hand = handWithFingers(false);
+		hand[20] = lm(0.5, 0.66); // kelingking terlipat
+		expect(isOpenPalm(hand)).toBe(true);
+	});
+
 	it('false saat kepalan (semua jari terlipat)', () => {
 		expect(isOpenPalm(handWithFingers(true))).toBe(false);
 	});
@@ -132,9 +138,10 @@ describe('isOpenPalm', () => {
 		expect(isOpenPalm(hand)).toBe(false);
 	});
 
-	it('false jika satu jari saja terlipat', () => {
-		const hand = handWithFingers(false);
-		hand[12] = lm(0.5, 0.66); // jari tengah terlipat
+	it('false saat hanya 2 jari terentang (mis. pose peace)', () => {
+		const hand = handWithFingers(true);
+		hand[8] = lm(0.5, 0.3); // telunjuk
+		hand[12] = lm(0.5, 0.3); // jari tengah
 		expect(isOpenPalm(hand)).toBe(false);
 	});
 
