@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	distance,
+	fingerTipSpread,
 	isFist,
 	isOpenPalm,
 	frameCorners,
@@ -147,6 +148,43 @@ describe('isOpenPalm', () => {
 
 	it('false untuk data landmark kosong', () => {
 		expect(isOpenPalm([])).toBe(false);
+	});
+
+	it('true saat telapak MENGHADAP KAMERA: jari foreshorten (uji terentang gagal) tapi ujung jari tersebar lebar', () => {
+		// Regresi "rentangkan 5 jari tidak memulai": telapak menghadap lensa
+		// → semua jari tampak "terlipat" di proyeksi 2D, jalur (a) gagal —
+		// deteksi jatuh ke jalur sebaran ujung jari (b).
+		const marks: Landmark[] = Array.from({ length: 21 }, () => lm(0.5, 0.62));
+		marks[0] = lm(0.5, 0.62); // pergelangan
+		marks[9] = lm(0.5, 0.52); // pangkal jari tengah → skala telapak 0.1
+		marks[8] = lm(0.43, 0.58); // ujung jari: dekat pergelangan...
+		marks[12] = lm(0.44, 0.58);
+		marks[16] = lm(0.5, 0.58);
+		marks[20] = lm(0.56, 0.58);
+		marks[6] = lm(0.44, 0.55); // ...tapi sendi di antara → "terlipat"
+		marks[10] = lm(0.45, 0.55);
+		marks[14] = lm(0.5, 0.55);
+		marks[18] = lm(0.55, 0.55);
+		expect(isOpenPalm(marks)).toBe(true);
+	});
+});
+
+describe('fingerTipSpread', () => {
+	it('rata-rata 3 pasangan ujung dibagi panjang telapak', () => {
+		const marks: Landmark[] = Array.from({ length: 21 }, () => lm(0, 0));
+		marks[0] = lm(0, 0); // pergelangan
+		marks[9] = lm(0.1, 0); // panjang telapak = 0.1
+		marks[12] = lm(0.2, 0);
+		marks[16] = lm(0.3, 0);
+		marks[20] = lm(0.4, 0);
+		// pasangan: 0.1 + 0.2 + 0.1 = 0.4 → rata-rata 0.1333 → /0.1 = 4/3
+		expect(fingerTipSpread(marks)).toBeCloseTo(4 / 3);
+	});
+
+	it('null jika data kurang atau skala telapak 0', () => {
+		expect(fingerTipSpread([])).toBeNull();
+		const flat: Landmark[] = Array.from({ length: 21 }, () => lm(0.3, 0.3));
+		expect(fingerTipSpread(flat)).toBeNull();
 	});
 });
 

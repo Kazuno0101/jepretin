@@ -197,6 +197,10 @@ export default function HandFilter() {
 	// Anti-pemicu palsu: gesture pemicu (telapak terbuka) harus
 	// ditahan sebelum countdown mulai.
 	const gestureSinceRef = useRef<number | null>(null);
+	// Waktu terakhir pose pemicu terlihat — pose juga bisa bolong sesaat
+	// (noise deteksi per-frame); reset hold hanya setelah lewat masa
+	// tenggang, bukan di frame kosong pertama.
+	const lastTriggerAtRef = useRef(0);
 	// Burst mode 3× digerakkan dari loop render (bukan setTimeout) supaya
 	// tiap jepretan diambil SETELAH frame selesai digambar (anti canvas kosong).
 	const burstActiveRef = useRef(false);
@@ -597,9 +601,13 @@ export default function HandFilter() {
 
 			// Gesture pemicu harus ditahan sebentar (FIST_HOLD_MS) sebelum
 			// countdown dimulai — meredam pemicu palsu dari noise deteksi sesaat.
+			// Histeresis: pose yang bolong SESAAT (< masa tenggang) tidak
+			// me-reset hold — tanpa ini 600ms tak pernah tercapai saat
+			// deteksi flicker (penyebab "tidak pernah mulai").
 			if (triggerNow) {
 				gestureSinceRef.current ??= now;
-			} else {
+				lastTriggerAtRef.current = now;
+			} else if (now - lastTriggerAtRef.current > HAND_LOST_GRACE_MS) {
 				gestureSinceRef.current = null;
 			}
 			const triggerHeld =
@@ -792,6 +800,7 @@ export default function HandFilter() {
 			countdownStartRef.current = null;
 			cooldownUntilRef.current = 0;
 			gestureSinceRef.current = null;
+			lastTriggerAtRef.current = 0;
 			burstActiveRef.current = false;
 			burstTakenRef.current = 0;
 			burstFramesRef.current = [];

@@ -91,12 +91,47 @@ export function isFist(landmarks: Landmark[]): boolean {
 }
 
 /**
- * true jika minimal 3 dari 4 jari TERENTANG dan telunjuk ikut terentang
- * (telapak terbuka / "5 jari") — pemicu countdown foto. Syarat telunjuk
- * penting: pose "bingkai" membuka jempol+telunjuk sambil melipat tiga
- * jari lain — tanpa syarat ini, membentuk bingkai sendiri memicu foto.
- * Toleransi 3/4 (bukan 4/4): kelingking/cincin sering tampak "terlipat"
- * di proyeksi 2D walau telapak terbuka penuh.
+ * Titik ujung 3 jari (tengah/manis/kelingking) — untuk uji sebaran
+ * antar ujung (deteksi telapak terbuka yang MENGHADAP KAMERA).
+ */
+const SPREAD_TIP_SET = [12, 16, 20] as const;
+
+/** Rasio sebaran antar ujung jari minimum agar dianggap telapak terbuka. */
+const PALM_SPREAD_THRESHOLD = 0.3;
+
+/**
+ * Rasio sebaran ujung jari (tengah/manis/kelingking) terhadap panjang
+ * telapak (jarak pergelangan → pangkal jari tengah, indeks 9). Telapak
+ * terbuka yang MENGHADAP KAMERA foreshorten semua jari di proyeksi 2D
+ * — uji "terentang" per-jari gagal padahal telapak terbuka; sebaran
+ * antar ujung tetap lebar di orientasi apa pun. null jika data kurang.
+ */
+export function fingerTipSpread(landmarks: Landmark[]): number | null {
+	if (landmarks.length <= 20 || !landmarks[9]) return null;
+	const scale = distance(landmarks[9], landmarks[0]);
+	if (!scale) return null;
+	let sum = 0;
+	for (let i = 0; i < SPREAD_TIP_SET.length; i++) {
+		for (let j = i + 1; j < SPREAD_TIP_SET.length; j++) {
+			sum += distance(
+				landmarks[SPREAD_TIP_SET[i]],
+				landmarks[SPREAD_TIP_SET[j]],
+			);
+		}
+	}
+	return sum / 3 / scale;
+}
+
+/**
+ * true jika telapak terbuka ("5 jari") — pemicu countdown foto. Dua
+ * jalur (OR), karena satu kriteria tidak menutup semua orientasi:
+ * (a) minimal 3 dari 4 jari terentang + telunjuk terentang — telapak
+ *     menghadap ke bawah/atas dengan jari ke atas (proyeksi 2D jelas);
+ * (b) ujung jari tengah/manis/kelingking TERSEBAR lebar relatif
+ *     panjang telapak — telapak menghadap KAMERA (jari menunjuk ke
+ *     lensa → semua jari foreshorten, uji (a) gagal padahal terbuka).
+ * Pose "bingkai" & kepalan gagal di KEDUA jalur (bingkai: tiga jari
+ * non-telunjuk terlipat → sebaran kecil; kepalan: semua rapat).
  */
 export function isOpenPalm(landmarks: Landmark[]): boolean {
 	const isExtended = (pair: readonly [number, number]) =>
@@ -104,7 +139,11 @@ export function isOpenPalm(landmarks: Landmark[]): boolean {
 		landmarks.length > pair[1] &&
 		!isFingerCurled(landmarks, pair[0], pair[1]);
 	const extendedCount = CURL_FINGER_PAIRS.filter(isExtended).length;
-	return extendedCount >= 3 && isExtended(CURL_FINGER_PAIRS[0]);
+	const spread = fingerTipSpread(landmarks);
+	return (
+		(extendedCount >= 3 && isExtended(CURL_FINGER_PAIRS[0])) ||
+		(spread !== null && spread >= PALM_SPREAD_THRESHOLD)
+	);
 }
 
 /* ---------- Geometri bingkai dua tangan ---------- */
